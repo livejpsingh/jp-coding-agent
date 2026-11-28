@@ -9,6 +9,7 @@ from .budgets import (
     check_task_retry_budget,
 )
 from .checkpoint import CheckpointSnapshot, CheckpointStore
+from .langgraph_mcp import get_langgraph_mcp_server_config
 from .llm_security import (
     audit_agent_agency,
     check_dependency_pinning,
@@ -25,6 +26,7 @@ from .llm_security import (
     verify_skill_manifest,
 )
 from .mcp_server import McpToolResponse, WorkspaceMcpServer
+from .mcp_stdio import CodingAgentMcpServer
 from .models import (
     AgentRole,
     AuditEntry,
@@ -68,6 +70,7 @@ __all__ = [
     "BudgetUsage",
     "CheckpointSnapshot",
     "CheckpointStore",
+    "CodingAgentMcpServer",
     "CommitRecord",
     "ConstructionPlan",
     "ConstructionTask",
@@ -105,6 +108,7 @@ __all__ = [
     "create_initial_workflow_state",
     "detect_system_prompt_leakage",
     "get_allowed_tools",
+    "get_langgraph_mcp_server_config",
     "redact_object",
     "redact_secrets",
     "redact_system_prompt_leakage",

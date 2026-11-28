@@ -377,8 +377,7 @@ def scan_poisoned_artifacts(text: str, source: str = "artifact") -> list[Securit
                     severity=SecuritySeverity.HIGH,
                     evidence=line.strip()[:120],
                     impact=(
-                        "Injected chat-template delimiters or opaque payloads "
-                        "can poison context."
+                        "Injected chat-template delimiters or opaque payloads can poison context."
                     ),
                     remediation="Strip chat-template tokens and inspect/reject opaque payloads.",
                 )
@@ -507,8 +506,7 @@ def validate_embedding_chunk(
                 severity=SecuritySeverity.CRITICAL,
                 evidence=f"Chunk tenant '{metadata.get('tenant')}' != '{allowed_tenant}'",
                 impact=(
-                    "Cross-tenant vector retrieval leaks confidential context "
-                    "across boundaries."
+                    "Cross-tenant vector retrieval leaks confidential context across boundaries."
                 ),
                 remediation="Enforce strict tenant/ACL metadata filtering on vector queries.",
             )

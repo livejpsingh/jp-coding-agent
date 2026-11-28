@@ -34,8 +34,10 @@ jp-coding-agent/
 │   │   ├── cli.py             # CLI entrypoint (serve-stdio, serve-http, security-scan, status, skill-manifest)
 │   │   ├── demo.py            # End-to-end runnable demo in an isolated temp Git repo
 │   │   ├── graph.py           # LangGraph-compatible async WorkflowGraph state machine
+│   │   ├── langgraph_mcp.py   # LangGraph MultiServerMCPClient adapter
 │   │   ├── llm_security.py    # OWASP LLM Top 10 (2025) controls (LLM01-LLM10)
-│   │   ├── mcp_server.py      # Workspace MCP server (workspace.read, workspace.search, sarif.parse)
+│   │   ├── mcp_server.py      # Workspace MCP tool handler (workspace.read, workspace.search, sarif.parse)
+│   │   ├── mcp_stdio.py       # Standards-compliant MCP stdio server (tools, resources, prompts)
 │   │   ├── models.py          # Typed StrEnum & dataclass domain models
 │   │   ├── orchestrator.py    # DeliveryOrchestrator, AuditedToolExecutor, HumanGate, Git commit
 │   │   ├── security_guards.py # ROLE_TOOL_MATRIX, path/shell/SQL guards, secret redaction
@@ -85,7 +87,10 @@ python -m agent_core.cli skill-manifest --skills-dir .agents/skills
 # List saved workflow checkpoints
 python -m agent_core.cli status --repo .
 
-# Start JSON-RPC 2.0 stdio server
+# Start standards-compliant MCP stdio server (LangGraph, VS Code, Cursor, CrewAI, Agno)
+python -m agent_core.cli mcp-serve --repo .
+
+# Start JSON-RPC 2.0 stdio bridge server
 python -m agent_core.cli serve-stdio
 
 # Optional: install full LangGraph + FastAPI + Pydantic + MCP stack & start HTTP server
