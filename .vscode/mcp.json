@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "jp-coding-agent": {
+      "command": "python",
+      "args": ["-m", "agent_core.cli", "mcp-serve", "--repo", "${workspaceFolder}"],
+      "env": {
+        "PYTHONPATH": "${workspaceFolder}/python"
+      }
+    }
+  }
+}

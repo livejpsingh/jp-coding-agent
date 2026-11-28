@@ -9,6 +9,7 @@ from pathlib import Path
 
 from .checkpoint import CheckpointStore
 from .llm_security import compute_skill_manifest
+from .mcp_stdio import run_mcp_stdio_sync
 from .security_review import run_security_review
 from .server import run_stdio_sync
 
@@ -35,6 +36,12 @@ def main(argv: list[str] | None = None) -> int:
 
     skill_cmd = sub.add_parser("skill-manifest", help="Compute SHA-256 manifest for .agents/skills")
     skill_cmd.add_argument("--skills-dir", default=".agents/skills")
+
+    mcp_cmd = sub.add_parser(
+        "mcp-serve",
+        help="Run standards-compliant MCP stdio server (LangGraph, VS Code, Cursor, CrewAI, Agno)",
+    )
+    mcp_cmd.add_argument("--repo", default=".")
 
     args = parser.parse_args(argv)
 
@@ -72,6 +79,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "skill-manifest":
         manifest = compute_skill_manifest(args.skills_dir)
         print(json.dumps(manifest, indent=2))
+        return 0
+
+    if args.command == "mcp-serve":
+        run_mcp_stdio_sync(args.repo)
         return 0
 
     return 1
